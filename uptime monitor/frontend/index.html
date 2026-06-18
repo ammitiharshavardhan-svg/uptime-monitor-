@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse — Uptime Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <h1>Pulse</h1>
+          <p class="tagline">Uptime, watched in real time.</p>
+        </div>
+      </div>
+      <p class="interval-note" id="interval-note"></p>
+    </header>
+
+    <main>
+      <section class="add-panel" aria-labelledby="add-heading">
+        <h2 id="add-heading">Watch a new URL</h2>
+        <form id="add-form" class="add-form">
+          <input
+            type="url"
+            id="url-input"
+            placeholder="https://example.com"
+            required
+            autocomplete="off"
+          />
+          <input
+            type="text"
+            id="name-input"
+            placeholder="Label (optional)"
+            maxlength="120"
+            autocomplete="off"
+          />
+          <button type="submit" id="add-button">Watch this URL</button>
+        </form>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </section>
+
+      <section class="list-panel" aria-labelledby="list-heading">
+        <div class="list-header">
+          <h2 id="list-heading">Monitored URLs</h2>
+          <span class="count-badge" id="count-badge">0</span>
+        </div>
+
+        <div class="list-columns" aria-hidden="true">
+          <span>Target</span>
+          <span>Status</span>
+          <span>Response</span>
+          <span>HTTP</span>
+          <span>Last checked</span>
+          <span></span>
+        </div>
+
+        <ul class="url-list" id="url-list"></ul>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <p>Nothing being watched yet.</p>
+          <p class="empty-sub">Add a URL above — try a healthy one and a broken one to see both states.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Backend checks every monitored URL on its own schedule. This page refreshes from the API every few seconds.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
